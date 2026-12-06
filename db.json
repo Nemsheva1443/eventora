@@ -1,0 +1,89 @@
+{
+  "events": [
+    {
+      "id": "1",
+      "titel": "Tom Waits",
+      "Beschreibung": "Ein Abend mit Live-Musik.",
+      "image": "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800",
+      "datum": "02.01.2027",
+      "Ort": "Hamburg",
+      "kategorie": "Musik",
+      "preis": 800,
+      "maxTeilnehmer": 500,
+      "FreiePlätze": 499
+    },
+    {
+      "id": "2",
+      "titel": "Kochkurs Italienisch",
+      "Beschreibung": "Lerne die Geheimnisse der italienischen Küche.",
+      "image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",
+      "datum": "15.03.2027",
+      "Ort": "Berlin",
+      "kategorie": "Kochkurs",
+      "preis": 50,
+      "maxTeilnehmer": 20,
+      "FreiePlätze": 19
+    },
+    {
+      "id": "3",
+      "titel": "Yoga im Park",
+      "Beschreibung": "Entspannung und Bewegung an der frischen Luft.",
+      "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800",
+      "datum": "20.05.2027",
+      "Ort": "Hamburg",
+      "kategorie": "Sport",
+      "preis": 15,
+      "maxTeilnehmer": 30,
+      "FreiePlätze": 30
+    },
+    {
+      "id": "4",
+      "titel": "Jazzabend im Club",
+      "Beschreibung": "Genieße einen Abend voller Jazzmusik.",
+      "image": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800",
+      "datum": "10.02.2027",
+      "Ort": "München",
+      "kategorie": "Musik",
+      "preis": 25,
+      "maxTeilnehmer": 100,
+      "FreiePlätze": 100
+    },
+    {
+      "id": "5",
+      "titel": "Moderne Kunstausstellung",
+      "Beschreibung": "Entdecke faszinierende Werke zeitgenössischer Kunst.",
+      "image": "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=800",
+      "datum": "18.03.2027",
+      "Ort": "Düsseldorf",
+      "kategorie": "Kultur",
+      "preis": 20,
+      "maxTeilnehmer": 150,
+      "FreiePlätze": 150
+    },
+    {
+      "id": "6",
+      "titel": "Food Festival",
+      "Beschreibung": "Kulinarische Spezialitäten aus verschiedenen Ländern.",
+      "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
+      "datum": "12.06.2027",
+      "Ort": "Köln",
+      "kategorie": "Food",
+      "preis": 10,
+      "maxTeilnehmer": 300,
+      "FreiePlätze": 300
+    }
+  ],
+  "bookings": [
+    {
+      "eventId": "1",
+      "userId": "user_3N74HL9HxLEGuwni8nt3wgTJTdY",
+      "id": "k4xWf7XSHSE"
+    },
+    {
+      "eventId": "2",
+      "userId": "user_3N74HL9HxLEGuwni8nt3wgTJTdY",
+      "id": "LJCWCsqiH6Q"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
