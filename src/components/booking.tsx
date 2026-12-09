@@ -92,7 +92,9 @@ if (buchungMutation.isError){
     return <p>Buchung fehlgeschlagen!</p>
 }
         return (
-        <button onClick={handleBooking} disabled = {buchungMutation.isPending}>Jetzt buchen</button>
+       <button onClick={handleBooking} disabled={buchungMutation.isPending}>
+    {buchungMutation.isPending ? 'Wird gebucht...' : 'Jetzt buchen'}
+</button>
     )
 
     

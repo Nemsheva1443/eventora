@@ -11,7 +11,7 @@
       "kategorie": "Musik",
       "preis": 800,
       "maxTeilnehmer": 500,
-      "FreiePlätze": 500
+      "FreiePlätze": 499
     },
     {
       "id": "2",
@@ -63,7 +63,7 @@
       "kategorie": "Kultur",
       "preis": 20,
       "maxTeilnehmer": 150,
-      "FreiePlätze": 149
+      "FreiePlätze": 150
     },
     {
       "id": "6",
@@ -81,14 +81,14 @@
   ],
   "bookings": [
     {
-      "eventId": "5",
-      "userId": "user_3N74HL9HxLEGuwni8nt3wgTJTdY",
-      "id": "SQCeZBPDQxE"
-    },
-    {
       "eventId": "2",
       "userId": "user_3N74HL9HxLEGuwni8nt3wgTJTdY",
-      "id": "McEDnim36pM"
+      "id": "d8NZbPP-6kQ"
+    },
+    {
+      "eventId": "1",
+      "userId": "user_3N74HL9HxLEGuwni8nt3wgTJTdY",
+      "id": "IXrbZNXRU2s"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -59,21 +59,71 @@ function BookingDetails() {
         return <p>Veranstaltung nicht gefunden.</p>
     }
 
+    const datum = new Date(event.datum)
+    const formatiertesDatum = datum.toLocaleDateString('de-DE')
+
     return (
-        <section>
-            <h1>Buchungsdetails</h1>
+        <section className="booking-details">
 
-            <h2>{event.titel}</h2>
+            <div className="booking-details-header">
 
-            <p>Buchungsnummer: {booking.id}</p>
-            <p>Beschreibung: {event.Beschreibung}</p>
-            <p>Ort: {event.Ort}</p>
-            <p>Preis: {event.preis} €</p>
-            <p>Freie Plätze: {event.FreiePlätze}</p>
+                <p>DEINE PERSÖNLICHE EVENTORA</p>
 
-            <Link to="/dashboard">
-                Zurück zum Dashboard
-            </Link>
+                <h1>Meine Buchungsdetails</h1>
+
+            </div>
+
+            <div className="booking-details-grid">
+
+                <img
+                    className="booking-details-image"
+                    src={event.image}
+                    alt={event.titel}
+                />
+
+                <div className="booking-details-content">
+
+                    <p className="event-kategorie">
+                        {event.kategorie} · {event.Ort}
+                    </p>
+
+                    <h2>{event.titel}</h2>
+
+                    <p>{event.Beschreibung}</p>
+
+                    <div className="booking-information">
+
+                        <p>Buchungsnummer: {booking.id}</p>
+
+                        <p>Datum: {formatiertesDatum}</p>
+
+                        <p>Uhrzeit: {event.uhrzeit} Uhr</p>
+
+                        <p>Ort: {event.Ort}</p>
+
+                        <p>Max. Teilnehmer: {event.maxTeilnehmer}</p>
+
+                        <p className="freie-plaetze">
+                            Freie Plätze: {event.FreiePlätze}
+                        </p>
+
+                    </div>
+
+                    <p className="booking-details-preis">
+                        {event.preis} €
+                    </p>
+
+                    <Link
+                        to="/dashboard"
+                        className="hero-button"
+                    >
+                        Zurück zum Dashboard
+                    </Link>
+
+                </div>
+
+            </div>
+
         </section>
     )
 }

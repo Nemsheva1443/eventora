@@ -1,59 +1,59 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { fetchEvent } from '../api/events'
 import { EventCard } from '../components/event.card'
-import { BookingButton } from '../components/booking'
-
 
 export const Route = createFileRoute('/events/$doener')({
-  component: EventDetails,
+    component: EventDetails,
 })
 
 function EventDetails() {
-    const {doener} = Route.useParams()
+
+    const { doener } = Route.useParams()
 
     function loadEvent() {
-  return fetchEvent(doener)
-}
-
-const eventQuery = useQuery (
-{
-queryKey: ['events', doener],
-queryFn: loadEvent
-   }
-  
-      )
-      if (eventQuery.isPending) {
-    
-        return <p>Veranstaltung wird geladen</p>
-
-      }
-    
-    
-    if (eventQuery.isError) {
-    
-      return <p>die Veranstaltung wurde nicht geladen</p>
-
+        return fetchEvent(doener)
     }
- 
 
+    const eventQuery = useQuery({
+        queryKey: ['events', doener],
+        queryFn: loadEvent
+    })
 
+    if (eventQuery.isPending) {
+        return <p>Veranstaltung wird geladen</p>
+    }
 
-const veranstaltung = eventQuery.data
-return (
+    if (eventQuery.isError) {
+        return <p>Die Veranstaltung wurde nicht geladen.</p>
+    }
 
-<div>
+    const veranstaltung = eventQuery.data
 
-<h2>Veranstaltungsdetails</h2>
-    <EventCard event ={veranstaltung} />
-    <BookingButton event = {veranstaltung} />
-  
-</div>
-    
+    return (
+        <section className="veranstaltungsdetails">
 
-) 
+            <div className="veranstaltungsdetails-header">
 
+                <p>DEIN NÄCHSTES BESONDERES ERLEBNIS</p>
+
+                <h1>Veranstaltungsdetails</h1>
+
+            </div>
+
+            <EventCard
+                event={veranstaltung}
+                showDetails={false}
+            />
+
+            <Link
+                to="/"
+                hash="veranstaltungen"
+                className="zurueck-link"
+            >
+                ← Zurück zu Veranstaltungen
+            </Link>
+
+        </section>
+    )
 }
-
-    
-

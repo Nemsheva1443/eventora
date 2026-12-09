@@ -20,7 +20,22 @@ createRoot(document.getElementById('root')!).render(
 
         <QueryClientProvider client={queryClient}>
 
-            <ClerkProvider publishableKey={publishableKey}>
+            <ClerkProvider
+                publishableKey={publishableKey}
+                appearance={{
+                    variables: {
+                        colorPrimary: '#800C2B',
+                        colorBackground: '#F9F0E4',
+                        colorForeground: '#392317',
+                        colorInput: '#FFFAF3',
+                        colorInputForeground: '#392317',
+                        colorMutedForeground: '#6B6056',
+                        colorBorder: '#D8C8B9',
+                        borderRadius: '4px',
+                        fontFamily: 'Georgia, serif'
+                    }
+                }}
+            >
 
                 <FavoritenProvider>
 

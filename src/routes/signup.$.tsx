@@ -2,19 +2,20 @@ import { SignUp } from '@clerk/react'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/signup/$')({
-  component: SignUpPage,
+    component: SignUpPage,
 })
 
 function SignUpPage() {
- return (
+    return (
+        <div className="auth-container">
 
+            <SignUp
+                routing="path"
+                path="/signup"
+                signInUrl="/signin"
+                fallbackRedirectUrl="/dashboard"
+            />
 
-  <SignUp
-      routing="path"
-      path="/signup"
-      signInUrl="/signin"
-      fallbackRedirectUrl="/dashboard"
- 
- />
- ) 
+        </div>
+    )
 }
