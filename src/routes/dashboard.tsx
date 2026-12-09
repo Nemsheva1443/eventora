@@ -3,7 +3,9 @@ import { useQuery, useMutation, useQueryClient} from '@tanstack/react-query'
 import { fetchBookings, deleteBooking } from '../api/bookings'
 import { useUser } from '@clerk/react'
 import { fetchEvents, refreshEvents } from '../api/events'
-
+import { useContext } from 'react'
+import { FavoritenContext } from '../context/Favoriten'
+import { EventCard } from '../components/event.card'
 
 export const Route = createFileRoute('/dashboard')({
   component: Dashboard,
@@ -13,6 +15,7 @@ export const Route = createFileRoute('/dashboard')({
 
 function Dashboard() {
 const {isLoaded, isSignedIn, user} = useUser()
+const { favoriten } = useContext(FavoritenContext)
 
 
 const queryClient = useQueryClient()
@@ -84,6 +87,36 @@ const meineBuchungen = bookingsQuery.data.filter(
 )
 
 
+const heute = new Date()
+
+const bevorstehendeBuchungen = meineBuchungen.filter((booking) => {
+
+    const event = eventsQuery.data.find(
+        (event) => event.id === booking.eventId
+    )
+
+    if (!event) {
+        return false
+    }
+
+    const eventDatum = new Date(event.datum + 'T' + event.uhrzeit)
+    return eventDatum >= heute
+})
+
+
+const vergangeneBuchungen = meineBuchungen.filter((booking) => {
+
+    const event = eventsQuery.data.find(
+        (event) => event.id === booking.eventId
+    )
+
+    if (!event) {
+        return false
+    }
+
+    const eventDatum = new Date(event.datum + 'T' + event.uhrzeit)
+    return eventDatum < heute
+})
 
 
   
@@ -110,14 +143,22 @@ return (
     <p>Du hast noch keine Buchungen.</p>
 )}
 
-        {meineBuchungen.map((booking) => {
-          const event = eventsQuery.data.find(
-    (event) => event.id === booking.eventId
-)  
+        <h3>Bevorstehende Veranstaltungen</h3>
 
-if (!event) {
-    return null
-}
+{bevorstehendeBuchungen.length === 0 && (
+    <p>Du hast keine bevorstehenden Veranstaltungen.</p>
+)}
+
+
+{bevorstehendeBuchungen.map(booking => {
+
+    const event = eventsQuery.data.find(
+        event => event.id === booking.eventId
+    )
+
+    if (!event) {
+        return null
+    }
             return (
                <div className="booking-card" key={booking.id}>
                <h3>{event.titel}</h3>
@@ -138,6 +179,48 @@ if (!event) {
                 </div>
             )
         })}
+<h3>Vergangene Veranstaltungen</h3>
+
+{vergangeneBuchungen.length === 0 && (
+    <p>Du hast keine vergangenen Veranstaltungen.</p>
+)}
+
+{vergangeneBuchungen.map(booking => {
+
+    const event = eventsQuery.data.find(
+        event => event.id === booking.eventId
+    )
+
+    if (!event) {
+        return null
+    }
+
+    return (
+        <div className="booking-card" key={booking.id}>
+            <h3>{event.titel}</h3>
+            <p>Ort: {event.Ort}</p>
+            <p>Preis: {event.preis} €</p>
+
+            <Link
+                to="/dashboard/bookings/$bookingId"
+                params={{ bookingId: booking.id }}
+            >
+                Buchungsdetails ansehen
+            </Link>
+        </div>
+    )
+})}
+<h2>Meine Favoriten</h2>
+
+{favoriten.length === 0 && (
+    <p>Du hast noch keine Favoriten.</p>
+)}
+
+<div className="events-grid">
+    {favoriten.map((event) => {
+        return <EventCard key={event.id} event={event} />
+    })}
+</div>
 
   </section>
 

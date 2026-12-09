@@ -10,7 +10,7 @@ export function BookingButton ({event}){
 
     const {isLoaded, isSignedIn, user } = useUser ()
 
-    const queryClient = useQueryClient ()
+    
 
     const bookingsQuery = useQuery({
 
@@ -19,6 +19,8 @@ export function BookingButton ({event}){
     enabled: isSignedIn === true
     })
 
+
+    const queryClient = useQueryClient ()
 
     const buchungMutation = useMutation ({
 
@@ -34,9 +36,6 @@ export function BookingButton ({event}){
             await queryClient.invalidateQueries({
     queryKey: ['bookings']
 })
-            
-
-
 
         }
 
@@ -57,7 +56,6 @@ return <p>Buchungen werden geladen...</p>
 
 
 if (bookingsQuery.isError) {
-
 return <p>Buchungen konnten nicht geladen werden</p>
 }
 
@@ -74,20 +72,9 @@ if (bereitsGebucht) {
 }
 
 
-
-
-    
-
-    
-
-
-
-
     if (event.FreiePlätze <= 0) {
         return <p>Leider ausgebucht</p>
     }   
-
-
 
 
 function handleBooking () {
