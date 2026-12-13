@@ -8,10 +8,11 @@
       "datum": "2027-01-02",
       "uhrzeit": "19:30",
       "Ort": "Hamburg",
+      "veranstaltungsort": "Konzertsaal am Hafen",
       "kategorie": "Musik",
       "preis": 800,
       "maxTeilnehmer": 500,
-      "FreiePlätze": 499
+      "FreiePlätze": 500
     },
     {
       "id": "2",
@@ -21,10 +22,11 @@
       "datum": "2027-03-15",
       "uhrzeit": "17:00",
       "Ort": "Berlin",
+      "veranstaltungsort": "Kochstudio Bella Cucina",
       "kategorie": "Kochkurs",
       "preis": 50,
       "maxTeilnehmer": 20,
-      "FreiePlätze": 19
+      "FreiePlätze": 21
     },
     {
       "id": "3",
@@ -34,6 +36,7 @@
       "datum": "2027-05-20",
       "uhrzeit": "10:00",
       "Ort": "Hamburg",
+      "veranstaltungsort": "Stadtpark, Große Festwiese",
       "kategorie": "Sport",
       "preis": 15,
       "maxTeilnehmer": 30,
@@ -47,6 +50,7 @@
       "datum": "2027-02-10",
       "uhrzeit": "20:00",
       "Ort": "München",
+      "veranstaltungsort": "Blue Note Jazz Lounge",
       "kategorie": "Musik",
       "preis": 25,
       "maxTeilnehmer": 100,
@@ -60,6 +64,7 @@
       "datum": "2027-03-18",
       "uhrzeit": "14:00",
       "Ort": "Düsseldorf",
+      "veranstaltungsort": "Galerie für zeitgenössische Kunst",
       "kategorie": "Kultur",
       "preis": 20,
       "maxTeilnehmer": 150,
@@ -73,23 +78,13 @@
       "datum": "2027-06-12",
       "uhrzeit": "12:00",
       "Ort": "Köln",
+      "veranstaltungsort": "Festivalgelände am Rhein",
       "kategorie": "Food",
       "preis": 10,
       "maxTeilnehmer": 300,
       "FreiePlätze": 300
     }
   ],
-  "bookings": [
-    {
-      "eventId": "2",
-      "userId": "user_3N74HL9HxLEGuwni8nt3wgTJTdY",
-      "id": "d8NZbPP-6kQ"
-    },
-    {
-      "eventId": "1",
-      "userId": "user_3N74HL9HxLEGuwni8nt3wgTJTdY",
-      "id": "IXrbZNXRU2s"
-    }
-  ],
+  "bookings": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

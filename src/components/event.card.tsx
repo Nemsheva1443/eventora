@@ -52,20 +52,27 @@ export function EventCard({ event, showDetails = true }) {
 
                     <h3>{event.titel}</h3>
 
-                    {isLoaded && isSignedIn && (
-                        <button
-                            className="favorit-button"
-                            onClick={bereitsFavorit ? favoritEntfernen : favoritHinzufuegen}
-                        >
-                            {bereitsFavorit ? '♥' : '♡'}
-                        </button>
-                    )}
+                   {isLoaded && !isSignedIn && (
+    <Link to="/signin/$" className="favorit-button">
+        ♡
+    </Link>
+)}
+
+{isLoaded && isSignedIn && (
+    <button
+        className="favorit-button"
+        onClick={bereitsFavorit ? favoritEntfernen : favoritHinzufuegen}
+    >
+        {bereitsFavorit ? '♥' : '♡'}
+    </button>
+)}
 
                 </div>
 
                 <p>{event.Beschreibung}</p>
 
                 <p>{formatiertesDatum} · {event.uhrzeit} Uhr</p>
+                <p>Veranstaltungsort: {event.veranstaltungsort}</p>
 
                 <p className="event-preis">
                     {event.preis} €
@@ -81,11 +88,12 @@ export function EventCard({ event, showDetails = true }) {
 
                     {showDetails && (
                         <Link
-                            to="/events/$doener"
-                            params={{ doener: event.id }}
-                        >
-                            Details
-                        </Link>
+    to="/events/$doener"
+    params={{ doener: event.id }}
+    className="details-button"
+>
+    Details
+</Link>
                     )}
 
                     <BookingButton event={event} />

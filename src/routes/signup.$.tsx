@@ -1,5 +1,5 @@
 import { SignUp } from '@clerk/react'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/signup/$')({
     component: SignUpPage,
@@ -8,6 +8,18 @@ export const Route = createFileRoute('/signup/$')({
 function SignUpPage() {
     return (
         <div className="auth-container">
+
+            <div className="auth-navigation">
+
+                <Link to="/signin/$">
+                    Anmelden
+                </Link>
+
+                <Link to="/signup/$" className="auth-active">
+                    Registrieren
+                </Link>
+
+            </div>
 
             <SignUp
                 routing="path"

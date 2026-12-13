@@ -38,13 +38,13 @@ function RootComponent() {
                         Entdecken
                     </Link>
 
-                    <Show when="signed-out">
+                 <Show when="signed-out">
 
-                        <Link to="/signin/$">Anmelden</Link>
+    <Link to="/signin/$">
+        Anmelden / Registrieren
+    </Link>
 
-                        <Link to="/signup/$">Registrieren</Link>
-
-                    </Show>
+</Show>
 
                     <Show when="signed-in">
 

@@ -100,6 +100,7 @@ function BookingDetails() {
                         <p>Uhrzeit: {event.uhrzeit} Uhr</p>
 
                         <p>Ort: {event.Ort}</p>
+                        <p>Veranstaltungsort: {event.veranstaltungsort}</p>
 
                         <p>Max. Teilnehmer: {event.maxTeilnehmer}</p>
 
